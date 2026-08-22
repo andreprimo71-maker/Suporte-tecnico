@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "routes": [
+    {
+      "src": "/login",
+      "dest": "/login.html"
+    },
+    {
+      "src": "/meus-chamados",
+      "dest": "/meus-chamados.html"
+    },
+    {
+      "src": "/relatorios",
+      "dest": "/relatorios.html"
+    },
+    {
+      "src": "/configuracoes",
+      "dest": "/configuracoes.html"
+    },
+    {
+      "src": "/",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}

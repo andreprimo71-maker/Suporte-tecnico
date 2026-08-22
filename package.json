@@ -1,0 +1,36 @@
+{
+  "name": "suporte-tecnico",
+  "version": "2.0.0",
+  "description": "Sistema de Gestão de Suporte Técnico Integrado com Supabase, RBAC e Mobile-First",
+  "main": "server.js",
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/andreprimo71-maker/Suporte-tecnico.git"
+  },
+  "bugs": {
+    "url": "https://github.com/andreprimo71-maker/Suporte-tecnico/issues"
+  },
+  "homepage": "https://github.com/andreprimo71-maker/Suporte-tecnico#readme",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "echo 'Build OK: Projeto pronto para produção.'",
+    "test": "echo 'Nenhum teste configurado.'"
+  },
+  "keywords": [
+    "suporte-tecnico",
+    "helpdesk",
+    "supabase",
+    "rbac",
+    "clean-code",
+    "mobile-first",
+    "vanilla-js",
+    "vercel"
+  ],
+  "author": "andreprimo71-maker",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
