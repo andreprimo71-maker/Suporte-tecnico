@@ -3,83 +3,133 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login - Suporte Técnico</title>
-  
-  <!-- Fontes e Ícones do Google -->
+  <title>Suporte Técnico - Autenticação</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  
-  <!-- Supabase JS Client -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- Estilos da Aplicação -->
   <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .login-card {
+      background-color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow-lg);
+    }
+    .login-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .login-brand img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .login-brand h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin: 0;
+    }
+    .login-brand p {
+      font-size: 13px;
+      color: var(--color-on-surface-variant);
+      margin: 0;
+    }
+    .login-alert {
+      background-color: var(--color-error-container);
+      color: var(--color-on-error-container);
+      padding: 10px 14px;
+      border-radius: var(--radius-lg);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      display: none;
+    }
+  </style>
 </head>
-<body class="page-login">
+<body>
 
-  <div class="login-wrapper">
-    <div class="login-card">
-      
-      <!-- Cabeçalho do Login (Logo no topo, Título e Subtítulo embaixo centralizados) -->
-      <div class="login-header">
-        <img class="login-logo app-system-logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs_fLw5M7119gse2nu6ATibxGasgp-qMlxq4EI7U7jPuF9dX46rpiIzqa2JQkqYEVn5OEqQzatEUAlHxNu-rh9dLIe64JnwZjugO0jyKVzIOFFP4SIsZIPU79JsSsVX2RwLWJvwuP8px8ojPey0YQQo3czn2To2-jH73_yatb3VI0EjwZ1kjTN9S1lhGExis_L1hvF1luTeSLWvQ2W9BE0bR0ZD1I-HRlqhVsE-u2tZBxGq092WtPa" alt="Logo do Sistema" />
-        <h1 class="login-title app-system-title">Suporte Técnico</h1>
-        <p class="login-subtitle app-system-subtitle">Gestão Integrada</p>
-      </div>
-
-      <!-- Formulário de Autenticação -->
-      <form id="loginForm" class="login-form">
-        <div class="form-group">
-          <label class="form-label" for="loginUsername">Nome de Usuário</label>
-          <div class="input-with-icon">
-            <span class="material-symbols-outlined">person</span>
-            <input type="text" id="loginUsername" class="form-input" placeholder="Ex: admin, tecnico ou cliente" required autocomplete="username" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="loginPassword">Senha de Acesso</label>
-          <div class="input-with-icon">
-            <span class="material-symbols-outlined">lock</span>
-            <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-login-submit" id="btnLoginSubmit">
-          <span class="material-symbols-outlined">login</span>
-          <span>Acessar o Sistema</span>
-        </button>
-      </form>
-
-      <!-- Dica de Acesso Rápido para Demonstração -->
-      <div class="login-footer-hints">
-        <p class="hint-title">Contas padrão para demonstração:</p>
-        <div class="demo-accounts-grid">
-          <div class="demo-account-chip" onclick="fillLoginForm('admin', 'admin')">
-            <strong>Admin:</strong> admin / admin
-          </div>
-          <div class="demo-account-chip" onclick="fillLoginForm('tecnico', '123456')">
-            <strong>Técnico:</strong> tecnico / 123456
-          </div>
-          <div class="demo-account-chip" onclick="fillLoginForm('cliente', '123456')">
-            <strong>Cliente:</strong> cliente / 123456
-          </div>
-        </div>
-      </div>
-
+  <div class="login-card">
+    <div class="login-brand">
+      <img id="loginLogo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs_fLw5M7119gse2nu6ATibxGasgp-qMlxq4EI7U7jPuF9dX46rpiIzqa2JQkqYEVn5OEqQzatEUAlHxNu-rh9dLIe64JnwZjugO0jyKVzIOFFP4SIsZIPU79JsSsVX2RwLWJvwuP8px8ojPey0YQQo3czn2To2-jH73_yatb3VI0EjwZ1kjTN9S1lhGExis_L1hvF1luTeSLWvQ2W9BE0bR0ZD1I-HRlqhVsE-u2tZBxGq092WtPa" alt="Logo Suporte Técnico" />
+      <h1 id="loginTitle">Suporte Técnico</h1>
+      <p id="loginSubtitle">Gestão Integrada de Manutenção & Ativos</p>
     </div>
+
+    <div class="login-alert" id="loginAlert"></div>
+
+    <form id="formLogin">
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label class="form-label">Usuário / E-mail</label>
+        <input type="text" class="form-control" id="loginUser" placeholder="Ex: admin" value="admin" required />
+      </div>
+
+      <div class="form-group" style="margin-bottom: 24px;">
+        <label class="form-label">Senha</label>
+        <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" value="admin" required />
+      </div>
+
+      <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; font-size: 15px;">Entrar no Sistema</button>
+    </form>
   </div>
 
-  <div class="toast-container" id="toastContainer"></div>
-
-  <script src="app.js"></script>
+  <script src="js/app.js"></script>
   <script>
-    function fillLoginForm(user, pass) {
-      document.getElementById('loginUsername').value = user;
-      document.getElementById('loginPassword').value = pass;
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('formLogin');
+      const alertBox = document.getElementById('loginAlert');
+
+      // Aplica título, subtítulo e logo personalizados se existirem
+      const s = manager.settings;
+      if (s) {
+        if (s.title) document.getElementById('loginTitle').textContent = s.title;
+        if (s.subtitle) document.getElementById('loginSubtitle').textContent = s.subtitle;
+        if (s.logo) document.getElementById('loginLogo').src = s.logo;
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('loginUser').value.trim().toLowerCase();
+        const password = document.getElementById('loginPassword').value;
+
+        // Validar na lista de usuários
+        const found = manager.users.find(u => 
+          (u.email.toLowerCase() === username || u.name.toLowerCase() === username || u.id === username || (username === 'admin' && u.role === 'Administrador')) &&
+          u.password === password
+        );
+
+        if (found || (username === 'admin' && password === 'admin')) {
+          const activeUser = found || manager.users[0];
+          localStorage.setItem('st_session_user', JSON.stringify(activeUser));
+          manager.currentUser = activeUser;
+
+          if (activeUser.role === 'Cliente') {
+            window.location.href = 'meus-chamados.html';
+          } else {
+            window.location.href = 'index.html';
+          }
+        } else {
+          alertBox.textContent = 'Usuário ou senha incorretos. (Padrão Admin: admin / admin)';
+          alertBox.style.display = 'block';
+        }
+      });
+    });
   </script>
 </body>
 </html>

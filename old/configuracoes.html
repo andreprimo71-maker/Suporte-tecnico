@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurações - Suporte Técnico</title>
+  
+  <!-- Fontes e Ícones do Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Estilos da Aplicação (Stitch Design System) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-settings">
+
+  <!-- Backdrop para Drawer Mobile -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Menu Lateral (SideNavBar) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img class="sidebar-logo-img app-system-logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs_fLw5M7119gse2nu6ATibxGasgp-qMlxq4EI7U7jPuF9dX46rpiIzqa2JQkqYEVn5OEqQzatEUAlHxNu-rh9dLIe64JnwZjugO0jyKVzIOFFP4SIsZIPU79JsSsVX2RwLWJvwuP8px8ojPey0YQQo3czn2To2-jH73_yatb3VI0EjwZ1kjTN9S1lhGExis_L1hvF1luTeSLWvQ2W9BE0bR0ZD1I-HRlqhVsE-u2tZBxGq092WtPa" alt="Logo do Sistema" />
+      <div class="sidebar-title-group">
+        <h1 class="sidebar-title app-system-title">Suporte Técnico</h1>
+        <p class="sidebar-subtitle app-system-subtitle">Gestão Integrada</p>
+      </div>
+    </div>
+
+    <button class="btn-new-ticket" id="btnNewTicketSide">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+      <span>+ Novo Chamado</span>
+    </button>
+
+    <ul class="sidebar-nav">
+      <li>
+        <a href="index.html" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Painel Geral</span>
+        </a>
+      </li>
+      <li>
+        <a href="meus-chamados.html" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">assignment</span>
+          <span>Meus Chamados</span>
+        </a>
+      </li>
+      <li>
+        <a href="relatorios.html" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">assessment</span>
+          <span>Relatórios</span>
+        </a>
+      </li>
+      <li>
+        <a href="configuracoes.html" class="sidebar-nav-link active">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Configurações</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <a href="configuracoes.html" class="sidebar-nav-link">
+        <img class="user-avatar-img app-user-avatar" src="" style="width: 24px; height: 24px;" alt="Avatar" />
+        <span class="app-user-name">Usuário</span>
+      </a>
+      <button class="sidebar-logout-btn btn-logout" title="Sair do Sistema">
+        <span class="material-symbols-outlined">logout</span>
+        <span>Sair</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Container Principal -->
+  <div class="main-wrapper">
+    
+    <!-- TopNavBar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Abrir Menu Lateral">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <span class="topbar-mobile-title app-system-title">Configurações</span>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Botão de Ajuda com Popover -->
+        <div class="help-container">
+          <button class="icon-btn" id="helpBtn" title="Central de Ajuda" aria-label="Ajuda">
+            <span class="material-symbols-outlined">help_outline</span>
+          </button>
+          <div class="help-popover" id="helpPopover">
+            <div class="help-popover-title">
+              <span class="material-symbols-outlined" style="font-size: 18px;">support_agent</span>
+              <span id="popoverHelpText">Central de Ajuda</span>
+            </div>
+            <div class="help-item">
+              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--on-surface-variant);">mail</span>
+              <a id="popoverHelpEmail" href="mailto:suporte@empresa.com">suporte@empresa.com</a>
+            </div>
+            <div class="help-item">
+              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--on-surface-variant);">language</span>
+              <a id="popoverHelpSite" href="#" target="_blank" rel="noopener">Portal de Suporte</a>
+            </div>
+            <div class="help-item">
+              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--on-surface-variant);">call</span>
+              <a id="popoverHelpPhone" href="tel:1140048080">(11) 4004-8080</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="configuracoes.html" class="user-avatar-btn" title="Meu Perfil">
+          <img class="user-avatar-img app-user-avatar" src="" alt="Foto de Perfil" />
+        </a>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="content-area">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Configurações da Conta & Sistema</h1>
+          <p class="page-subtitle">Personalize seu perfil, segurança e preferências operacionais</p>
+        </div>
+      </div>
+
+      <!-- 1. Meu Perfil (Disponível para todos os perfis) -->
+      <section class="settings-section">
+        <div class="settings-header">
+          <h2 class="settings-title">Meu Perfil</h2>
+          <p class="settings-desc">Atualize seus dados cadastrais, cargo e foto de perfil (redonda)</p>
+        </div>
+
+        <form id="profileSettingsForm">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="settingsTechName">Nome Completo <span class="required">*</span></label>
+              <input type="text" class="form-input" id="settingsTechName" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settingsTechEmail">E-mail Corporativo <span class="required">*</span></label>
+              <input type="email" class="form-input" id="settingsTechEmail" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="settingsTechRole">Cargo / Tipo de Usuário</label>
+              <input type="text" class="form-input" id="settingsTechRole" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settingsTechPhone">Telefone de Contato</label>
+              <input type="text" class="form-input" id="settingsTechPhone" placeholder="(11) 99999-0000" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Foto de Perfil (Avatar Redondo)</label>
+            <div class="image-upload-wrapper">
+              <img id="previewProfileAvatar" class="image-preview-circle app-user-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&h=120&q=80" alt="Preview Avatar" />
+              <div class="image-upload-controls">
+                <label class="btn-file-upload" for="fileProfileAvatar">
+                  <span class="material-symbols-outlined">upload_file</span>
+                  <span>Escolher Foto do Computador</span>
+                  <input type="file" id="fileProfileAvatar" accept="image/*" style="display: none;" />
+                </label>
+                <span class="image-upload-hint">Formatos suportados: PNG, JPG, JPEG, WEBP. A foto será ajustada em formato circular perfeitamente.</span>
+              </div>
+            </div>
+            <input type="hidden" id="settingsTechAvatar" />
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+            <button type="submit" class="btn btn-primary">Salvar Alterações do Perfil</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2. Segurança e Acesso (Troca de Senha) -->
+      <section class="settings-section">
+        <div class="settings-header">
+          <h2 class="settings-title">Segurança e Acesso</h2>
+          <p class="settings-desc">Atualize sua senha de acesso ao sistema</p>
+        </div>
+
+        <form id="changePasswordForm">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="currentPassword">Senha Atual <span class="required">*</span></label>
+              <input type="password" class="form-input" id="currentPassword" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPassword">Nova Senha <span class="required">*</span></label>
+              <input type="password" class="form-input" id="newPassword" placeholder="Mínimo 4 caracteres" required />
+            </div>
+          </div>
+
+          <div class="form-group" style="max-width: 50%;">
+            <label class="form-label" for="confirmPassword">Confirmar Nova Senha <span class="required">*</span></label>
+            <input type="password" class="form-input" id="confirmPassword" required />
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+            <button type="submit" class="btn btn-primary">Atualizar Senha</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3. Gerenciamento de Usuários (Apenas Administrador) -->
+      <section class="settings-section" id="secAdminUsers" style="display: none;">
+        <div class="settings-header" style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h2 class="settings-title">Gerenciamento de Usuários</h2>
+            <p class="settings-desc">Cadastre, edite permissões, altere senhas e gerencie contas do sistema</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnOpenAddUser">
+            <span class="material-symbols-outlined">person_add</span> + Novo Usuário
+          </button>
+        </div>
+
+        <div class="admin-items-list" id="adminUsersList" style="margin-top: 16px;">
+          <!-- Preenchido via app.js -->
+        </div>
+      </section>
+
+      <!-- 4. Informações de Ajuda (Apenas Administrador) -->
+      <section class="settings-section" id="secAdminHelp" style="display: none;">
+        <div class="settings-header">
+          <h2 class="settings-title">Informações de Ajuda</h2>
+          <p class="settings-desc">Configure os dados de suporte exibidos no botão de interrogação (?) no topo para todos os usuários</p>
+        </div>
+
+        <form id="helpSettingsForm">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="settingsHelpText">Texto de Ajuda (Máx. 20 caracteres)</label>
+              <input type="text" class="form-input" id="settingsHelpText" maxlength="20" placeholder="Ex: Central de Ajuda" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settingsHelpEmail">E-mail de Suporte (Opcional)</label>
+              <input type="email" class="form-input" id="settingsHelpEmail" placeholder="ajuda@empresa.com" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="settingsHelpSite">Site / Base de Conhecimento (Opcional)</label>
+              <input type="url" class="form-input" id="settingsHelpSite" placeholder="https://ajuda.empresa.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settingsHelpPhone">Telefone de Atendimento (Opcional)</label>
+              <input type="text" class="form-input" id="settingsHelpPhone" placeholder="(11) 4004-8080" />
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+            <button type="submit" class="btn btn-primary">Salvar Informações de Ajuda</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 5. Identidade Visual & Sistema (Apenas Administrador) -->
+      <section class="settings-section" id="secAdminSystem" style="display: none;">
+        <div class="settings-header">
+          <h2 class="settings-title">Identidade Visual & Branding</h2>
+          <p class="settings-desc">Personalize o título, subtítulo e o logotipo do sistema</p>
+        </div>
+
+        <form id="systemSettingsForm">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="settingsSysTitle">Título do Sistema <span class="required">*</span></label>
+              <input type="text" class="form-input" id="settingsSysTitle" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settingsSysSubtitle">Subtítulo / Descrição</label>
+              <input type="text" class="form-input" id="settingsSysSubtitle" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Logotipo do Sistema</label>
+            <div class="image-upload-wrapper">
+              <img id="previewSysLogo" class="image-preview-rect app-system-logo" src="" alt="Preview Logotipo" />
+              <div class="image-upload-controls">
+                <label class="btn-file-upload" for="fileSysLogo">
+                  <span class="material-symbols-outlined">upload_file</span>
+                  <span>Escolher Logotipo do Computador</span>
+                  <input type="file" id="fileSysLogo" accept="image/*" style="display: none;" />
+                </label>
+                <span class="image-upload-hint">Formatos suportados: PNG, JPG, JPEG, SVG, WEBP. O sistema ajusta a imagem automaticamente para a proporção máxima harmoniosa na barra lateral.</span>
+              </div>
+            </div>
+            <input type="hidden" id="settingsSysLogo" />
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+            <button type="submit" class="btn btn-primary">Salvar Identidade</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 6. Categorias de Atendimento (Apenas Administrador) -->
+      <section class="settings-section" id="secAdminCategories" style="display: none;">
+        <div class="settings-header">
+          <h2 class="settings-title">Categorias de Atendimento</h2>
+          <p class="settings-desc">Cadastre e personalize as categorias disponíveis para os chamados</p>
+        </div>
+
+        <div class="admin-items-container">
+          <div class="admin-items-list" id="adminCategoriesList"></div>
+
+          <div class="admin-form-box">
+            <h3 class="admin-form-title">
+              <span class="material-symbols-outlined" style="font-size: 18px; color: var(--primary);">add_circle</span>
+              Cadastrar Nova Categoria
+            </h3>
+            <form id="addCategoryForm">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="newCatLabel">Nome da Categoria <span class="required">*</span></label>
+                  <input type="text" class="form-input" id="newCatLabel" placeholder="Ex: Telefonia / VoIP" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newCatId">Identificador (Opcional)</label>
+                  <input type="text" class="form-input" id="newCatId" placeholder="Ex: voip" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="newCatColor">Cor do Texto (HEX)</label>
+                  <input type="color" class="form-input" id="newCatColor" value="#1e40af" style="height: 42px; padding: 4px; cursor: pointer;" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newCatBgColor">Cor de Fundo da Pílula (HEX)</label>
+                  <input type="color" class="form-input" id="newCatBgColor" value="#dbeafe" style="height: 42px; padding: 4px; cursor: pointer;" />
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+                <button type="submit" class="btn btn-primary">
+                  <span class="material-symbols-outlined">add</span> Adicionar Categoria
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Status de Atendimento (Apenas Administrador) -->
+      <section class="settings-section" id="secAdminStatuses" style="display: none;">
+        <div class="settings-header">
+          <h2 class="settings-title">Status de Atendimento</h2>
+          <p class="settings-desc">Cadastre e customize os status do ciclo de vida dos chamados</p>
+        </div>
+
+        <div class="admin-items-container">
+          <div class="admin-items-list" id="adminStatusesList"></div>
+
+          <div class="admin-form-box">
+            <h3 class="admin-form-title">
+              <span class="material-symbols-outlined" style="font-size: 18px; color: var(--primary);">add_circle</span>
+              Cadastrar Novo Status
+            </h3>
+            <form id="addStatusForm">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="newStatusName">Nome do Status <span class="required">*</span></label>
+                  <input type="text" class="form-input" id="newStatusName" placeholder="Ex: Em Homologação" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newStatusColor">Cor do Texto (HEX)</label>
+                  <input type="color" class="form-input" id="newStatusColor" value="#54647a" style="height: 42px; padding: 4px; cursor: pointer;" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="newStatusBgColor">Cor de Fundo do Badge (HEX)</label>
+                  <input type="color" class="form-input" id="newStatusBgColor" value="#d0e1fb" style="height: 42px; padding: 4px; cursor: pointer;" />
+                </div>
+                <div style="display: flex; align-items: flex-end; justify-content: flex-end; margin-bottom: 16px;">
+                  <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <span class="material-symbols-outlined">add</span> Adicionar Status
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Zona de Chamados - Exclusão em Massa (Apenas Administrador) -->
+      <section class="settings-section" id="secAdminTickets" style="display: none;">
+        <div class="settings-header">
+          <h2 class="settings-title" style="color: var(--error);">Zona de Chamados & Manutenção</h2>
+          <p class="settings-desc">Opções de limpeza e exclusão de tickets do sistema</p>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+          <div>
+            <strong style="font-size: 14px; color: var(--on-surface);">Excluir Todos os Chamados</strong>
+            <p style="font-size: 13px; color: var(--on-surface-variant);">Remove permanentemente todos os tickets registrados. Exige autenticação de administrador.</p>
+          </div>
+          <button type="button" class="btn btn-danger" id="btnOpenDeleteAllTickets">
+            <span class="material-symbols-outlined">delete_forever</span> Excluir Todos os Chamados
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal de Usuário (Cadastrar / Editar) -->
+  <div class="modal-backdrop" id="userModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="userModalTitle">Usuário</h2>
+        <button class="modal-close-btn" onclick="closeUserModal()" aria-label="Fechar Modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form id="userForm">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="userUsername">Nome de Usuário (Login) <span class="required">*</span></label>
+              <input type="text" class="form-input" id="userUsername" placeholder="Ex: joao.silva" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="userPassword">Senha de Acesso</label>
+              <input type="password" class="form-input" id="userPassword" placeholder="Deixe em branco para não alterar" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="userName">Nome Completo <span class="required">*</span></label>
+              <input type="text" class="form-input" id="userName" placeholder="Ex: João da Silva" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="userEmail">E-mail <span class="required">*</span></label>
+              <input type="email" class="form-input" id="userEmail" placeholder="joao@empresa.com" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="userRole">Tipo de Usuário (Perfil) <span class="required">*</span></label>
+              <select class="form-select" id="userRole" required>
+                <option value="Cliente">Cliente</option>
+                <option value="Técnico">Técnico</option>
+                <option value="Administrador">Administrador</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="userPhone">Telefone</label>
+              <input type="text" class="form-input" id="userPhone" placeholder="(11) 98888-0000" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Foto de Perfil do Usuário</label>
+            <div class="image-upload-wrapper">
+              <img id="previewUserModalAvatar" class="image-preview-circle" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&h=120&q=80" alt="Preview Avatar" />
+              <div class="image-upload-controls">
+                <label class="btn-file-upload" for="fileUserModalAvatar">
+                  <span class="material-symbols-outlined">upload_file</span>
+                  <span>Escolher Foto do Computador</span>
+                  <input type="file" id="fileUserModalAvatar" accept="image/*" style="display: none;" />
+                </label>
+                <span class="image-upload-hint">Formatos suportados: PNG, JPG, JPEG, WEBP.</span>
+              </div>
+            </div>
+            <input type="hidden" id="userAvatar" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeUserModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Usuário</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação de Exclusão de Todos os Chamados -->
+  <div class="modal-backdrop" id="deleteAllTicketsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" style="color: var(--error);">Exclusão em Massa de Chamados</h2>
+        <button class="modal-close-btn" onclick="closeDeleteAllTicketsModal()" aria-label="Fechar Modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form id="deleteAllTicketsForm">
+        <div class="modal-body">
+          <p style="color: var(--error); font-weight: 600; margin-bottom: 16px;">
+            ⚠️ ATENÇÃO: Esta ação apagará permanentemente todos os chamados cadastrados no sistema.
+          </p>
+          <p style="font-size: 13px; color: var(--on-surface-variant); margin-bottom: 16px;">
+            Para confirmar, digite seu nome de usuário e senha de Administrador:
+          </p>
+
+          <div class="form-group">
+            <label class="form-label" for="deleteConfirmUser">Nome de Usuário do Administrador</label>
+            <input type="text" class="form-input" id="deleteConfirmUser" placeholder="admin" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="deleteConfirmPass">Senha do Administrador</label>
+            <input type="password" class="form-input" id="deleteConfirmPass" placeholder="••••••••" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeDeleteAllTicketsModal()">Cancelar</button>
+          <button type="submit" class="btn btn-danger">Confirmar e Excluir Todos</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Novo Chamado (reutilizável) -->
+  <div class="modal-backdrop" id="newTicketModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">+ Novo Chamado Técnico</h2>
+        <button class="modal-close-btn" onclick="closeNewTicketModal()" aria-label="Fechar Modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form id="newTicketForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="newSubject">Assunto <span class="required">*</span></label>
+            <input type="text" class="form-input" id="newSubject" placeholder="Ex: Falha no sistema" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="newCategory">Categoria <span class="required">*</span></label>
+              <select class="form-select" id="newCategory" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPriority">Prioridade <span class="required">*</span></label>
+              <select class="form-select" id="newPriority" required>
+                <option value="Baixa">Baixa</option>
+                <option value="Média" selected>Média</option>
+                <option value="Alta">Alta</option>
+                <option value="Crítica">Crítica</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="newRequesterName">Nome do Solicitante <span class="required">*</span></label>
+              <input type="text" class="form-input" id="newRequesterName" placeholder="Ex: Ana Silva" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newRequesterEmail">E-mail</label>
+              <input type="email" class="form-input" id="newRequesterEmail" placeholder="ana@empresa.com" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="newDepartment">Setor</label>
+            <input type="text" class="form-input" id="newDepartment" placeholder="Ex: Financeiro" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="newDescription">Descrição</label>
+            <textarea class="form-textarea" id="newDescription" placeholder="Detalhes..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeNewTicketModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Criar Chamado</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="app.js"></script>
+</body>
+</html>

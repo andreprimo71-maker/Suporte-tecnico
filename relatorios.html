@@ -3,61 +3,54 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Relatórios Analíticos - Suporte Técnico</title>
-  
-  <!-- Fontes e Ícones do Google -->
+  <title>Suporte Técnico - Relatórios</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  
-  <!-- Supabase JS Client -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- Estilos da Aplicação (Stitch Design System) -->
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="page-reports">
+<body>
 
-  <!-- Backdrop para Drawer Mobile -->
+  <!-- Backdrop Mobile Drawer -->
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-  <!-- Menu Lateral (SideNavBar) -->
+  <!-- Menu Lateral (Sidebar) -->
   <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <img class="sidebar-logo-img app-system-logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs_fLw5M7119gse2nu6ATibxGasgp-qMlxq4EI7U7jPuF9dX46rpiIzqa2JQkqYEVn5OEqQzatEUAlHxNu-rh9dLIe64JnwZjugO0jyKVzIOFFP4SIsZIPU79JsSsVX2RwLWJvwuP8px8ojPey0YQQo3czn2To2-jH73_yatb3VI0EjwZ1kjTN9S1lhGExis_L1hvF1luTeSLWvQ2W9BE0bR0ZD1I-HRlqhVsE-u2tZBxGq092WtPa" alt="Logo do Sistema" />
-      <div class="sidebar-title-group">
-        <h1 class="sidebar-title app-system-title">Suporte Técnico</h1>
-        <p class="sidebar-subtitle app-system-subtitle">Gestão Integrada</p>
+    <div class="sidebar-brand">
+      <img class="sidebar-logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs_fLw5M7119gse2nu6ATibxGasgp-qMlxq4EI7U7jPuF9dX46rpiIzqa2JQkqYEVn5OEqQzatEUAlHxNu-rh9dLIe64JnwZjugO0jyKVzIOFFP4SIsZIPU79JsSsVX2RwLWJvwuP8px8ojPey0YQQo3czn2To2-jH73_yatb3VI0EjwZ1kjTN9S1lhGExis_L1hvF1luTeSLWvQ2W9BE0bR0ZD1I-HRlqhVsE-u2tZBxGq092WtPa" alt="Logo Suporte Técnico" />
+      <div class="sidebar-brand-text">
+        <h1>Suporte Técnico</h1>
+        <p>Gestão Integrada</p>
       </div>
     </div>
 
-    <button class="btn-new-ticket" id="btnNewTicketSide">
-      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+    <button class="btn-new-ticket" id="btnNewTicket">
+      <span class="material-symbols-outlined">add</span>
       <span>+ Novo Chamado</span>
     </button>
 
     <ul class="sidebar-nav">
       <li>
-        <a href="index.html" class="sidebar-nav-link">
+        <a href="index.html" class="sidebar-link">
           <span class="material-symbols-outlined">dashboard</span>
           <span>Painel Geral</span>
         </a>
       </li>
       <li>
-        <a href="meus-chamados.html" class="sidebar-nav-link">
+        <a href="meus-chamados.html" class="sidebar-link">
           <span class="material-symbols-outlined">assignment</span>
           <span>Meus Chamados</span>
         </a>
       </li>
       <li>
-        <a href="relatorios.html" class="sidebar-nav-link active">
+        <a href="relatorios.html" class="sidebar-link active">
           <span class="material-symbols-outlined">assessment</span>
           <span>Relatórios</span>
         </a>
       </li>
       <li>
-        <a href="configuracoes.html" class="sidebar-nav-link">
+        <a href="configuracoes.html" class="sidebar-link">
           <span class="material-symbols-outlined">settings</span>
           <span>Configurações</span>
         </a>
@@ -65,155 +58,128 @@
     </ul>
 
     <div class="sidebar-footer">
-      <a href="configuracoes.html" class="sidebar-nav-link">
-        <img class="user-avatar-img app-user-avatar" src="" style="width: 24px; height: 24px;" alt="Avatar" />
-        <span class="app-user-name">Usuário</span>
+      <a href="configuracoes.html" class="user-profile-summary">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYGUZ6is8BOV6Yr4A-punoJCgVD_eCjcgQ6sN-sNnIFE5J12aL1ZevEY2tavDHwb2-YKS__UDJ7jL0G6u-FL0UJfWxzswOlmknPFA21HuL0t4wxUPlS1_acR1Y_NX9V9tR5kLxSjeP-JRUmrwdLvs9l8vfJfV7LAcz-q-VJQ-f27mwSF-gRzZyxNd8RRAzHVmIeFLz2UeRqpHWffzu3epQfnonMaUtLRqGFFNgjYMxIJY5beL4P_ph" alt="Avatar" />
+        <div class="user-profile-info">
+          <span class="user-profile-name">Administrador TI</span>
+          <span class="user-profile-role">Gestor de Suporte</span>
+        </div>
       </a>
-      <button class="sidebar-logout-btn btn-logout" title="Sair do Sistema">
+      <a href="login.html" class="btn-icon-logout" onclick="logoutUser(event)" title="Sair do Sistema">
         <span class="material-symbols-outlined">logout</span>
-        <span>Sair</span>
-      </button>
+      </a>
     </div>
   </aside>
 
-  <!-- Container Principal -->
+  <!-- Conteúdo Principal -->
   <div class="main-wrapper">
-    
-    <!-- TopNavBar -->
     <header class="topbar">
       <div class="topbar-left">
-        <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Abrir Menu Lateral">
+        <button class="btn-menu-toggle" id="menuToggleBtn" aria-label="Abrir Menu">
           <span class="material-symbols-outlined">menu</span>
         </button>
-        <span class="topbar-mobile-title app-system-title">Relatórios</span>
+        <span class="topbar-mobile-title">Relatórios</span>
       </div>
 
       <div class="topbar-right">
-        <!-- Botão de Ajuda com Popover -->
-        <div class="help-container">
-          <button class="icon-btn" id="helpBtn" title="Central de Ajuda" aria-label="Ajuda">
-            <span class="material-symbols-outlined">help_outline</span>
-          </button>
-          <div class="help-popover" id="helpPopover">
-            <div class="help-popover-title">
-              <span class="material-symbols-outlined" style="font-size: 18px;">support_agent</span>
-              <span id="popoverHelpText">Central de Ajuda</span>
-            </div>
-            <div class="help-item">
-              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--on-surface-variant);">mail</span>
-              <a id="popoverHelpEmail" href="mailto:suporte@empresa.com">suporte@empresa.com</a>
-            </div>
-            <div class="help-item">
-              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--on-surface-variant);">language</span>
-              <a id="popoverHelpSite" href="#" target="_blank" rel="noopener">Portal de Suporte</a>
-            </div>
-            <div class="help-item">
-              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--on-surface-variant);">call</span>
-              <a id="popoverHelpPhone" href="tel:1140048080">(11) 4004-8080</a>
-            </div>
-          </div>
-        </div>
+        <button class="icon-btn" id="btnHelpHeader" title="Informações de Ajuda">
+          <span class="material-symbols-outlined">help_outline</span>
+        </button>
+        <div class="help-popover" id="helpPopover"></div>
 
-        <a href="configuracoes.html" class="user-avatar-btn" title="Meu Perfil">
-          <img class="user-avatar-img app-user-avatar" src="" alt="Foto de Perfil" />
-        </a>
+        <button class="icon-btn" title="Notificações">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <img class="topbar-avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYGUZ6is8BOV6Yr4A-punoJCgVD_eCjcgQ6sN-sNnIFE5J12aL1ZevEY2tavDHwb2-YKS__UDJ7jL0G6u-FL0UJfWxzswOlmknPFA21HuL0t4wxUPlS1_acR1Y_NX9V9tR5kLxSjeP-JRUmrwdLvs9l8vfJfV7LAcz-q-VJQ-f27mwSF-gRzZyxNd8RRAzHVmIeFLz2UeRqpHWffzu3epQfnonMaUtLRqGFFNgjYMxIJY5beL4P_ph" alt="Avatar" />
       </div>
     </header>
 
-    <!-- Conteúdo Principal -->
-    <main class="content-area">
-      <div class="page-header">
-        <div>
-          <h1 class="page-title">Relatórios Analíticos & Indicadores</h1>
-          <p class="page-subtitle">Acompanhe métricas de SLA, volumetria por categoria e performance operacional</p>
-        </div>
+    <main class="content-container">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h2 style="font-size: 20px; font-weight: 700; color: var(--color-primary);">Relatórios de Desempenho & SLA</h2>
+        <button class="btn-primary" onclick="alert('Exportando relatório em PDF/CSV...')">
+          <span class="material-symbols-outlined" style="font-size: 18px; vertical-align: middle;">download</span> Exportar Relatório
+        </button>
       </div>
 
-      <!-- Grid de KPIs Analíticos -->
-      <section class="kpi-grid">
-        <div class="kpi-card">
-          <h3 class="kpi-title">Conformidade de SLA Geral</h3>
-          <div class="kpi-content">
-            <span class="kpi-value" id="reportSlaRate" style="color: #0369a1;">94%</span>
-            <span class="kpi-badge badge-success">+2.4% no mês</span>
+      <!-- Resumo Executivo -->
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <h3 class="metric-card-title">Atendimentos no Prazo (SLA)</h3>
+          <div class="metric-card-body">
+            <span class="metric-number">94.2%</span>
+            <span class="metric-badge success">+1.5% este mês</span>
           </div>
         </div>
-
-        <div class="kpi-card">
-          <h3 class="kpi-title">Tempo Médio de Atendimento (TMA)</h3>
-          <div class="kpi-content">
-            <span class="kpi-value" style="color: var(--secondary-fixed-variant);">1h 42m</span>
-            <span class="kpi-badge badge-primary">-15m ótimo</span>
+        <div class="metric-card">
+          <h3 class="metric-card-title">Tempo Médio de Solução</h3>
+          <div class="metric-card-body">
+            <span class="metric-number">3.2h</span>
+            <span class="metric-badge info">-45 min ref. meta</span>
           </div>
         </div>
-
-        <div class="kpi-card">
-          <h3 class="kpi-title">Taxa de Resolução no 1º Contato</h3>
-          <div class="kpi-content">
-            <span class="kpi-value">78%</span>
-            <span class="kpi-badge badge-neutral">Meta: 75%</span>
+        <div class="metric-card">
+          <h3 class="metric-card-title">Total Atendimentos / Mês</h3>
+          <div class="metric-card-body">
+            <span class="metric-number">148</span>
+            <span class="metric-badge neutral">Estável</span>
           </div>
         </div>
-
-        <div class="kpi-card">
-          <h3 class="kpi-title">Índice de Satisfação (CSAT)</h3>
-          <div class="kpi-content">
-            <span class="kpi-value" style="color: var(--primary);">4.8/5</span>
-            <span class="kpi-badge badge-success">Excelente</span>
+        <div class="metric-card">
+          <h3 class="metric-card-title">Índice de Satisfação</h3>
+          <div class="metric-card-body">
+            <span class="metric-number">4.8/5</span>
+            <span class="metric-badge success">Excelente</span>
           </div>
         </div>
       </section>
 
-      <!-- Distribuição por Categorias e Resumo -->
-      <div class="report-grid">
-        <div class="report-card">
-          <h2 class="report-card-title">Distribuição de Chamados por Categoria</h2>
-          <div class="progress-bar-group" id="reportCategoryBars">
-            <!-- Gerado dinamicamente via app.js -->
+      <!-- Distribuição por Categoria -->
+      <section class="table-card" style="padding: 24px; margin-bottom: 24px;">
+        <h3 style="font-size: 16px; font-weight: 700; color: var(--color-primary); margin-bottom: 16px;">Distribuição de Chamados por Setor</h3>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px;">
+              <span>Informática / TI</span>
+              <span>42% (62 chamados)</span>
+            </div>
+            <div style="width: 100%; height: 10px; background-color: var(--color-surface-variant); border-radius: 5px; overflow: hidden;">
+              <div style="width: 42%; height: 100%; background-color: #1e40af;"></div>
+            </div>
           </div>
-        </div>
-
-        <div class="report-card">
-          <h2 class="report-card-title">Desempenho por Especialidade</h2>
-          <div style="display: flex; flex-direction: column; gap: 16px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle);">
-              <div>
-                <strong style="font-size: 14px; color: var(--on-surface);">Informática & TI</strong>
-                <p style="font-size: 12px; color: var(--on-surface-variant);">Suporte a software, hardware e redes corporativas</p>
-              </div>
-              <span class="category-badge cat-ti">96% SLA</span>
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px;">
+              <span>Elétrica</span>
+              <span>25% (37 chamados)</span>
             </div>
-
-            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle);">
-              <div>
-                <strong style="font-size: 14px; color: var(--on-surface);">Elétrica & Iluminação</strong>
-                <p style="font-size: 12px; color: var(--on-surface-variant);">Manutenção de quadros de energia e luminárias</p>
-              </div>
-              <span class="category-badge cat-eletrica">91% SLA</span>
+            <div style="width: 100%; height: 10px; background-color: var(--color-surface-variant); border-radius: 5px; overflow: hidden;">
+              <div style="width: 25%; height: 100%; background-color: #d97706;"></div>
             </div>
-
-            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle);">
-              <div>
-                <strong style="font-size: 14px; color: var(--on-surface);">Segurança Eletrônica</strong>
-                <p style="font-size: 12px; color: var(--on-surface-variant);">CFTV, controle de acesso e alarmes patrimoniais</p>
-              </div>
-              <span class="category-badge cat-seguranca">89% SLA</span>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px;">
+              <span>Predial / Civil</span>
+              <span>18% (26 chamados)</span>
             </div>
-
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <div>
-                <strong style="font-size: 14px; color: var(--on-surface);">Predial & Telecomunicações</strong>
-                <p style="font-size: 12px; color: var(--on-surface-variant);">Hidráulica, civil e telefonia</p>
-              </div>
-              <span class="category-badge cat-predial">95% SLA</span>
+            <div style="width: 100%; height: 10px; background-color: var(--color-surface-variant); border-radius: 5px; overflow: hidden;">
+              <div style="width: 18%; height: 100%; background-color: #3730a3;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px;">
+              <span>Segurança Eletrônica</span>
+              <span>15% (23 chamados)</span>
+            </div>
+            <div style="width: 100%; height: 10px; background-color: var(--color-surface-variant); border-radius: 5px; overflow: hidden;">
+              <div style="width: 15%; height: 100%; background-color: #9d174d;"></div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
+
     </main>
   </div>
 
-  <div class="toast-container" id="toastContainer"></div>
-  <script src="app.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

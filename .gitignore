@@ -25,7 +25,6 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Pastas legadas, temporárias e protótipos de migração
-old/
 stitch_gest_o_de_suporte_integrado/
 temp/
 tmp/

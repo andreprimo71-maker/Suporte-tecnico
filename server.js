@@ -45,10 +45,10 @@ function startServer(port) {
 
   server.on('error', (err) => {
     if (err.code === 'EADDRINUSE') {
-      console.log(`Porta ${port} ocupada, tentando ${port + 1}...`);
+      console.log(`Porta ${port} em uso. Tentando porta ${port + 1}...`);
       startServer(port + 1);
     } else {
-      console.error(err);
+      console.error('Erro no servidor:', err);
     }
   });
 }

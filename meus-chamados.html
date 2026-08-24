@@ -3,61 +3,54 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meus Chamados - Suporte Técnico</title>
-  
-  <!-- Fontes e Ícones do Google -->
+  <title>Suporte Técnico - Meus Chamados</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  
-  <!-- Supabase JS Client -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- Estilos da Aplicação (Stitch Design System) -->
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="page-my-tickets">
+<body>
 
-  <!-- Backdrop para Drawer Mobile -->
+  <!-- Backdrop Mobile Drawer -->
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-  <!-- Menu Lateral (SideNavBar) -->
+  <!-- Menu Lateral (Sidebar - Logo no topo, título/subtítulo centralizados embaixo) -->
   <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <img class="sidebar-logo-img app-system-logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs_fLw5M7119gse2nu6ATibxGasgp-qMlxq4EI7U7jPuF9dX46rpiIzqa2JQkqYEVn5OEqQzatEUAlHxNu-rh9dLIe64JnwZjugO0jyKVzIOFFP4SIsZIPU79JsSsVX2RwLWJvwuP8px8ojPey0YQQo3czn2To2-jH73_yatb3VI0EjwZ1kjTN9S1lhGExis_L1hvF1luTeSLWvQ2W9BE0bR0ZD1I-HRlqhVsE-u2tZBxGq092WtPa" alt="Logo do Sistema" />
-      <div class="sidebar-title-group">
-        <h1 class="sidebar-title app-system-title">Suporte Técnico</h1>
-        <p class="sidebar-subtitle app-system-subtitle">Gestão Integrada</p>
+    <div class="sidebar-brand">
+      <img class="sidebar-logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs_fLw5M7119gse2nu6ATibxGasgp-qMlxq4EI7U7jPuF9dX46rpiIzqa2JQkqYEVn5OEqQzatEUAlHxNu-rh9dLIe64JnwZjugO0jyKVzIOFFP4SIsZIPU79JsSsVX2RwLWJvwuP8px8ojPey0YQQo3czn2To2-jH73_yatb3VI0EjwZ1kjTN9S1lhGExis_L1hvF1luTeSLWvQ2W9BE0bR0ZD1I-HRlqhVsE-u2tZBxGq092WtPa" alt="Logo Suporte Técnico" />
+      <div class="sidebar-brand-text">
+        <h1>Suporte Técnico</h1>
+        <p>Gestão Integrada</p>
       </div>
     </div>
 
-    <button class="btn-new-ticket" id="btnNewTicketSide">
-      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+    <button class="btn-new-ticket" id="btnNewTicket">
+      <span class="material-symbols-outlined">add</span>
       <span>+ Novo Chamado</span>
     </button>
 
     <ul class="sidebar-nav">
       <li>
-        <a href="index.html" class="sidebar-nav-link">
+        <a href="index.html" class="sidebar-link">
           <span class="material-symbols-outlined">dashboard</span>
           <span>Painel Geral</span>
         </a>
       </li>
       <li>
-        <a href="meus-chamados.html" class="sidebar-nav-link active">
+        <a href="meus-chamados.html" class="sidebar-link active">
           <span class="material-symbols-outlined">assignment</span>
           <span>Meus Chamados</span>
         </a>
       </li>
       <li>
-        <a href="relatorios.html" class="sidebar-nav-link">
+        <a href="relatorios.html" class="sidebar-link">
           <span class="material-symbols-outlined">assessment</span>
           <span>Relatórios</span>
         </a>
       </li>
       <li>
-        <a href="configuracoes.html" class="sidebar-nav-link">
+        <a href="configuracoes.html" class="sidebar-link">
           <span class="material-symbols-outlined">settings</span>
           <span>Configurações</span>
         </a>
@@ -65,89 +58,67 @@
     </ul>
 
     <div class="sidebar-footer">
-      <a href="configuracoes.html" class="sidebar-nav-link">
-        <img class="user-avatar-img app-user-avatar" src="" style="width: 24px; height: 24px;" alt="Avatar" />
-        <span class="app-user-name">Usuário</span>
+      <a href="configuracoes.html" class="user-profile-summary">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYGUZ6is8BOV6Yr4A-punoJCgVD_eCjcgQ6sN-sNnIFE5J12aL1ZevEY2tavDHwb2-YKS__UDJ7jL0G6u-FL0UJfWxzswOlmknPFA21HuL0t4wxUPlS1_acR1Y_NX9V9tR5kLxSjeP-JRUmrwdLvs9l8vfJfV7LAcz-q-VJQ-f27mwSF-gRzZyxNd8RRAzHVmIeFLz2UeRqpHWffzu3epQfnonMaUtLRqGFFNgjYMxIJY5beL4P_ph" alt="Avatar" />
+        <div class="user-profile-info">
+          <span class="user-profile-name">Administrador TI</span>
+          <span class="user-profile-role">Gestor de Suporte</span>
+        </div>
       </a>
-      <button class="sidebar-logout-btn btn-logout" title="Sair do Sistema">
+      <a href="login.html" class="btn-icon-logout" onclick="logoutUser(event)" title="Sair do Sistema">
         <span class="material-symbols-outlined">logout</span>
-        <span>Sair</span>
-      </button>
+      </a>
     </div>
   </aside>
 
-  <!-- Container Principal -->
+  <!-- Conteúdo Principal -->
   <div class="main-wrapper">
-    
-    <!-- TopNavBar -->
     <header class="topbar">
       <div class="topbar-left">
-        <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Abrir Menu Lateral">
+        <button class="btn-menu-toggle" id="menuToggleBtn" aria-label="Abrir Menu">
           <span class="material-symbols-outlined">menu</span>
         </button>
-        <span class="topbar-mobile-title app-system-title">Meus Chamados</span>
+        <span class="topbar-mobile-title">Meus Chamados</span>
 
-        <!-- Busca com botão de lupa e Enter -->
-        <div class="search-box">
-          <input type="text" id="searchInput" placeholder="Buscar chamados por título ou usuário..." />
-          <button class="search-btn" id="searchBtn" title="Pesquisar" aria-label="Pesquisar">
+        <div class="search-container">
+          <input type="text" id="globalSearchInput" placeholder="Buscar chamados por título ou usuário..." />
+          <button class="btn-search-trigger" id="btnSearchTrigger" title="Pesquisar">
             <span class="material-symbols-outlined" style="font-size: 18px;">search</span>
           </button>
         </div>
       </div>
 
       <div class="topbar-right">
-        <!-- Botão de Ajuda com Popover -->
-        <div class="help-container">
-          <button class="icon-btn" id="helpBtn" title="Central de Ajuda" aria-label="Ajuda">
-            <span class="material-symbols-outlined">help_outline</span>
-          </button>
-          <div class="help-popover" id="helpPopover">
-            <div class="help-popover-title">
-              <span class="material-symbols-outlined" style="font-size: 18px;">support_agent</span>
-              <span id="popoverHelpText">Central de Ajuda</span>
-            </div>
-            <div class="help-item">
-              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--on-surface-variant);">mail</span>
-              <a id="popoverHelpEmail" href="mailto:suporte@empresa.com">suporte@empresa.com</a>
-            </div>
-            <div class="help-item">
-              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--on-surface-variant);">language</span>
-              <a id="popoverHelpSite" href="#" target="_blank" rel="noopener">Portal de Suporte</a>
-            </div>
-            <div class="help-item">
-              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--on-surface-variant);">call</span>
-              <a id="popoverHelpPhone" href="tel:1140048080">(11) 4004-8080</a>
-            </div>
-          </div>
-        </div>
+        <button class="icon-btn" id="btnHelpHeader" title="Informações de Ajuda">
+          <span class="material-symbols-outlined">help_outline</span>
+        </button>
+        <div class="help-popover" id="helpPopover"></div>
 
-        <a href="configuracoes.html" class="user-avatar-btn" title="Meu Perfil">
-          <img class="user-avatar-img app-user-avatar" src="" alt="Foto de Perfil" />
-        </a>
+        <button class="icon-btn" title="Notificações">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <img class="topbar-avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYGUZ6is8BOV6Yr4A-punoJCgVD_eCjcgQ6sN-sNnIFE5J12aL1ZevEY2tavDHwb2-YKS__UDJ7jL0G6u-FL0UJfWxzswOlmknPFA21HuL0t4wxUPlS1_acR1Y_NX9V9tR5kLxSjeP-JRUmrwdLvs9l8vfJfV7LAcz-q-VJQ-f27mwSF-gRzZyxNd8RRAzHVmIeFLz2UeRqpHWffzu3epQfnonMaUtLRqGFFNgjYMxIJY5beL4P_ph" alt="Avatar" />
       </div>
     </header>
 
-    <!-- Conteúdo Principal -->
-    <main class="content-area">
-      <div class="page-header">
-        <div>
-          <h1 class="page-title">Meus Chamados</h1>
-          <p class="page-subtitle">Acompanhe, crie e edite suas solicitações de suporte técnico</p>
-        </div>
-        <button class="btn btn-primary" id="btnNewTicket">
-          <span class="material-symbols-outlined">add</span> + Novo Chamado
-        </button>
+    <main class="content-container">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h2 style="font-size: 20px; font-weight: 700; color: var(--color-primary);">Meus Chamados Solicitados</h2>
       </div>
 
-      <!-- Barra de Filtros por Categoria -->
       <section class="filter-bar-wrapper">
         <div class="filter-bar">
-          <!-- Gerado dinamicamente via app.js -->
+          <div class="filter-pills">
+            <!-- Dinâmico via JS -->
+          </div>
         </div>
+
+        <!-- Filtro por Status estilo Combo (Canto Superior Direito) -->
+        <select class="status-combo-select" id="selectStatusFilter">
+          <option value="all">Todos os Status</option>
+        </select>
       </section>
 
-      <!-- Tabela de Chamados Desktop e Cards Mobile -->
       <section class="table-card">
         <div class="table-responsive">
           <table class="data-table">
@@ -158,55 +129,43 @@
                 <th>Categoria</th>
                 <th>Prioridade</th>
                 <th>Status</th>
-                <th class="text-right">Ações</th>
+                <th style="text-align: right;">Ações</th>
               </tr>
             </thead>
-            <tbody id="ticketTableBody">
-              <!-- Preenchido via app.js -->
+            <tbody id="ticketsTableBody">
+              <!-- JS Render -->
             </tbody>
           </table>
-        </div>
-
-        <div class="mobile-ticket-list" id="mobileTicketList">
-          <!-- Preenchido via app.js -->
-        </div>
-
-        <div class="pagination-container">
-          <span class="pagination-info" id="paginationInfo">Mostrando chamados</span>
-          <div class="pagination-controls" id="paginationControls">
-            <button class="pagination-btn" id="btnPrevPage">Anterior</button>
-            <button class="pagination-btn" id="btnNextPage">Próximo</button>
-          </div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Modais -->
-  <!-- Modal de Novo Chamado -->
-  <div class="modal-backdrop" id="newTicketModal">
+  <!-- Modal Novo Chamado -->
+  <div class="modal-backdrop" id="modalNewTicket">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 class="modal-title">+ Novo Chamado Técnico</h2>
-        <button class="modal-close-btn" onclick="closeNewTicketModal()" aria-label="Fechar Modal">
+        <h2 class="modal-title">+ Novo Chamado</h2>
+        <button class="btn-close-modal" onclick="closeModal('modalNewTicket')">
           <span class="material-symbols-outlined">close</span>
         </button>
       </div>
-      <form id="newTicketForm">
+      <form id="formNewTicket">
         <div class="modal-body">
           <div class="form-group">
-            <label class="form-label" for="newSubject">Assunto / Título do Incidente <span class="required">*</span></label>
-            <input type="text" class="form-input" id="newSubject" placeholder="Ex: Problema no computador" required />
+            <label class="form-label">Assunto da Solicitação</label>
+            <input type="text" class="form-control" id="inputSubject" placeholder="Ex: Manutenção no ar condicionado" required />
           </div>
-
-          <div class="form-grid-2">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
             <div class="form-group">
-              <label class="form-label" for="newCategory">Categoria <span class="required">*</span></label>
-              <select class="form-select" id="newCategory" required></select>
+              <label class="form-label">Categoria</label>
+              <select class="form-control" id="selectCategory" required>
+                <!-- JS Render -->
+              </select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="newPriority">Prioridade <span class="required">*</span></label>
-              <select class="form-select" id="newPriority" required>
+              <label class="form-label">Prioridade</label>
+              <select class="form-control" id="selectPriority" required>
                 <option value="Baixa">Baixa</option>
                 <option value="Média" selected>Média</option>
                 <option value="Alta">Alta</option>
@@ -214,119 +173,44 @@
               </select>
             </div>
           </div>
-
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label class="form-label" for="newRequesterName">Nome do Solicitante <span class="required">*</span></label>
-              <input type="text" class="form-input" id="newRequesterName" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="newRequesterEmail">E-mail do Solicitante</label>
-              <input type="email" class="form-input" id="newRequesterEmail" />
-            </div>
-          </div>
-
           <div class="form-group">
-            <label class="form-label" for="newDepartment">Setor / Localização</label>
-            <input type="text" class="form-input" id="newDepartment" placeholder="Ex: Financeiro" />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="newDescription">Descrição Detalhada</label>
-            <textarea class="form-textarea" id="newDescription" placeholder="Descreva os detalhes do ocorrido..."></textarea>
+            <label class="form-label">Descrição Detalhada</label>
+            <textarea class="form-control" id="inputDescription" placeholder="Descreva a solicitação..." required></textarea>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" onclick="closeNewTicketModal()">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Criar Chamado</button>
+          <button type="button" class="btn-secondary" onclick="closeModal('modalNewTicket')">Cancelar</button>
+          <button type="submit" class="btn-primary">Enviar Solicitação</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal de Detalhes -->
-  <div class="modal-backdrop" id="ticketDetailsModal">
+  <!-- Modal Editar Chamado -->
+  <div class="modal-backdrop" id="modalEditTicket">
     <div class="modal-card">
       <div class="modal-header">
-        <div>
-          <span class="text-label-sm" style="color: var(--on-surface-variant);">DETALHES DO TICKET</span>
-          <h2 class="modal-title" id="detailTicketNumber">#TCK-9021</h2>
-        </div>
-        <button class="modal-close-btn" onclick="closeTicketDetailsModal()" aria-label="Fechar Modal">
+        <h2 class="modal-title">Editar Chamado <span id="editTicketId"></span></h2>
+        <button class="btn-close-modal" onclick="closeModal('modalEditTicket')">
           <span class="material-symbols-outlined">close</span>
         </button>
       </div>
-      <div class="modal-body">
-        <h3 id="detailSubject" style="font-size: 18px; font-weight: 700; color: var(--on-surface); margin-bottom: 16px;">Assunto</h3>
-        
-        <div class="form-grid-2" style="margin-bottom: 16px;">
-          <div>
-            <span class="form-label">Categoria</span>
-            <div id="detailCategory"></div>
-          </div>
-          <div>
-            <span class="form-label">Status</span>
-            <div id="detailStatus"></div>
-          </div>
-        </div>
-
-        <div class="form-grid-2" style="margin-bottom: 16px;">
-          <div>
-            <span class="form-label">Prioridade</span>
-            <div id="detailPriority"></div>
-          </div>
-          <div>
-            <span class="form-label">Responsável Técnico</span>
-            <div id="detailAssigned" style="font-size: 13px; font-weight: 600; color: var(--on-surface);"></div>
-          </div>
-        </div>
-
-        <div style="margin-bottom: 16px;">
-          <span class="form-label">Solicitante & Local</span>
-          <div id="detailRequester" style="font-size: 13px; color: var(--on-surface-variant);"></div>
-        </div>
-
-        <div style="margin-bottom: 16px;">
-          <span class="form-label">Data de Abertura</span>
-          <div id="detailDate" style="font-size: 13px; color: var(--on-surface-variant);"></div>
-        </div>
-
-        <div>
-          <span class="form-label">Descrição do Problema</span>
-          <div id="detailDescription" style="font-size: 14px; background: var(--surface); padding: 12px; border-radius: 8px; border: 1px solid var(--border-subtle); line-height: 1.6;"></div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" onclick="closeTicketDetailsModal()">Fechar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal de Edição -->
-  <div class="modal-backdrop" id="editTicketModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 class="modal-title">Editar Chamado</h2>
-        <button class="modal-close-btn" onclick="closeEditTicketModal()" aria-label="Fechar Modal">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-      </div>
-      <form id="editTicketForm">
-        <input type="hidden" id="editTicketId" />
+      <form id="formEditTicket">
         <div class="modal-body">
           <div class="form-group">
-            <label class="form-label" for="editSubject">Assunto</label>
-            <input type="text" class="form-input" id="editSubject" required />
+            <label class="form-label">Assunto da Solicitação</label>
+            <input type="text" class="form-control" id="editSubject" required />
           </div>
-
-          <div class="form-grid-2">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
             <div class="form-group">
-              <label class="form-label" for="editCategory">Categoria</label>
-              <select class="form-select" id="editCategory"></select>
+              <label class="form-label">Categoria</label>
+              <select class="form-control" id="editSelectCategory" required>
+                <!-- Dinâmico via JS -->
+              </select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="editPriority">Prioridade</label>
-              <select class="form-select" id="editPriority">
+              <label class="form-label">Prioridade</label>
+              <select class="form-control" id="editSelectPriority" required>
                 <option value="Baixa">Baixa</option>
                 <option value="Média">Média</option>
                 <option value="Alta">Alta</option>
@@ -334,32 +218,76 @@
               </select>
             </div>
           </div>
-
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label class="form-label" for="editStatus">Status Atual</label>
-              <select class="form-select" id="editStatus"></select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="editAssigned">Técnico Responsável</label>
-              <select class="form-select" id="editAssigned"></select>
-            </div>
-          </div>
-
           <div class="form-group">
-            <label class="form-label" for="editDescription">Descrição</label>
-            <textarea class="form-textarea" id="editDescription"></textarea>
+            <label class="form-label">Descrição Detalhada</label>
+            <textarea class="form-control" id="editDescription" required></textarea>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" onclick="closeEditTicketModal()">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+          <button type="button" class="btn-secondary" onclick="closeModal('modalEditTicket')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Alterações</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div class="toast-container" id="toastContainer"></div>
-  <script src="app.js"></script>
+  <!-- Modal Detalhes -->
+  <div class="modal-backdrop" id="modalDetails">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Detalhes do Chamado <span id="detailTicketId"></span></h2>
+        <button class="btn-close-modal" onclick="closeModal('modalDetails')">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h3 id="detailSubject" style="font-size: 16px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;"></h3>
+        <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 16px;">
+          <span id="detailCategory"></span>
+          <span id="detailPriority"></span>
+          <span id="detailStatus"></span>
+        </div>
+        <div style="background-color: var(--color-surface); padding: 12px; border-radius: var(--radius-lg); margin-bottom: 16px; font-size: 13px;">
+          <p><strong>Solicitante:</strong> <span id="detailRequester"></span></p>
+          <p><strong>Técnico Responsável:</strong> <span id="detailTechnician"></span></p>
+          <p><strong>Data de Abertura:</strong> <span id="detailDate"></span></p>
+        </div>
+        <div>
+          <label class="form-label">Descrição</label>
+          <p id="detailDescription" style="font-size: 14px; color: var(--color-on-surface); line-height: 1.5; white-space: pre-wrap;"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('modalDetails')">Fechar</button>
+        <button type="button" class="btn-primary" id="btnChangeStatus">Atualizar Status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Atribuir Técnico -->
+  <div class="modal-backdrop" id="modalAssign">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Atribuir Técnico <span id="assignTicketId"></span></h2>
+        <button class="btn-close-modal" onclick="closeModal('modalAssign')">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Selecione o Técnico</label>
+          <select class="form-control" id="assignSelect">
+            <!-- JS Render -->
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('modalAssign')">Cancelar</button>
+        <button type="button" class="btn-primary" id="btnConfirmAssign">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
